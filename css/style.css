@@ -84,10 +84,9 @@ body {
 }
 
 .controls {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
   width: 100%;
 }
 
@@ -97,10 +96,11 @@ body {
   background: var(--panel);
   color: var(--text);
   font-size: 15px;
-  padding: 12px 18px;
+  padding: 12px 8px;
   border-radius: 12px;
   cursor: pointer;
-  min-width: 92px;
+  width: 100%;
+  min-width: 0;
   transition: transform 0.08s ease, background 0.15s ease;
 }
 
@@ -114,8 +114,11 @@ body {
 }
 
 .btn.select {
-  min-width: 92px;
   text-align: center;
+}
+
+@media (max-width: 380px) {
+  .btn { font-size: 14px; padding: 11px 6px; }
 }
 
 .btn.select option { background: var(--panel); color: var(--text); }
